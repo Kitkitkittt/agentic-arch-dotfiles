@@ -17,6 +17,8 @@ Status: design, 2026-12-05. Initial target: Yoga Slim 7 14APU8 (Zen 4 / Radeon 7
 | Connectivity | Optional Tailscale, SSH, existing remote sessions and gateways | Public repo ships no private endpoints or identities |
 | Visual | Tidal Copper palette, optional finite ASCII animations | Theme independent from runtime; no background renderer |
 
+For AI-native controls, inspect and reuse compatible upstream Omarchy modules before writing adapters; see [agentic-os.md](agentic-os.md). Maintain the workstation through [update-policy.md](update-policy.md), not blind automatic package or configuration updates.
+
 ## Proposed directory boundaries
 
     install/        reviewed bootstrap and archinstall template, recovery
