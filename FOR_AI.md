@@ -14,7 +14,9 @@ If the owner gives you this repository URL and says "check the README", start he
 6. [Hardware profile](hardware/lenovo-14apu8/README.md) — conditional suspend/audio fixes.
 7. [Kernel performance](docs/kernel-performance.md) — baseline and isolated experiments.
 8. [Visual system](docs/visual-system.md) and [Solstice candidate](themes/tidal-copper/variants/solstice.toml) — palette, ASCII and motion limits.
-9. [Upstream map](docs/upstream.md) — adopt proven upstream tools; verify current compatibility and license before importing.
+9. [Agentic OS and Omarchy module adoption](docs/agentic-os.md) — dependency-aware reuse, shared skills, launchers, usage collectors and optional Quickshell.
+10. [Rolling update policy](docs/update-policy.md) — upstream review, versioned modules and owner-approved workstation upgrades.
+11. [Upstream map](docs/upstream.md) — adopt proven upstream tools; verify current compatibility and license before importing.
 
 Read actual linked upstream source and documentation relevant to the task. Do not blindly execute commands or adopt whole distributions. Use current supported APIs; distinguish verified facts, assumptions and experimental proposals.
 
@@ -26,7 +28,11 @@ Read actual linked upstream source and documentation relevant to the task. Do no
 
 ## Core requirements
 
-Native Arch; stock linux and LTS fallback; reliable boot, suspend, audio and GPU; one power policy owner; Hyprland, Fuzzel, Ghostty, Fish and existing Herdr tools; one clipboard history backend; keyboard-first browsing/file/PDF workflows; Git/Stow and declarative package lists; harness-independent skills; upstream Omarchy patterns without full distro; Tidal Copper with optional finite ASCII motion; experiments disabled until measured. Heavy remote workloads integrate through optional existing adapters, not a new orchestrator.
+Native Arch; stock linux and LTS fallback; reliable boot, suspend, audio and GPU; one power policy owner; Hyprland, Fuzzel, Ghostty, Fish and existing Herdr tools; one clipboard history backend; keyboard-first browsing/file/PDF workflows; Git/Stow and declarative package lists; harness-independent skills; reviewed and pinned Omarchy modules where practical without adopting the entire distro; one installation owner per agent; optional Quickshell profile; Tidal Copper with optional finite ASCII motion; experiments disabled until measured. Heavy remote workloads integrate through optional existing adapters, not a new orchestrator.
+
+## Keep the stack current
+
+When asked to review upstream, compare changes against current main and adopted versions. Update planning notes with material evidence and a scoped action; never deploy changes on the strength of a release announcement. Follow the update policy. Prefer replacing bespoke components with upstream equivalents when the compatibility and maintenance benefit is demonstrated.
 
 ## Definition of done
 
