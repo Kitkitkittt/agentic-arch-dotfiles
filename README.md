@@ -4,6 +4,12 @@ An upstream-first, keyboard-first Arch Linux workstation. Native Arch, reliable 
 
 **Status: planning / design baseline. No installable release or hardware acceptance yet.** This repository is public; never commit personal device identifiers, network names, keys, tokens, credentials, private infrastructure inventory, or private logs.
 
+## For AI agents
+
+If you have been given this repository URL and asked to check the README, read [FOR_AI.md](FOR_AI.md) next. It is the complete handoff and reading order for any CLI agent, including OpenCode. Follow [AGENTS.md](AGENTS.md) and the linked design documents. A request to read this repository is not permission to install or deploy anything.
+
+For the eventual minimal-Arch-to-agent-assisted-workstation flow, see [Agent-assisted provisioning](docs/agent-install.md). The executable installer has not been built yet.
+
 ## Core decisions
 
 - Native Arch packages, archinstall with explicit disk selection, encrypted storage (LUKS2/Btrfs proposed), systemd-boot with independently bootable stock linux and linux-lts recovery entries; verify boot artifacts and rollback before migration.
@@ -18,6 +24,9 @@ An upstream-first, keyboard-first Arch Linux workstation. Native Arch, reliable 
 
 ## Design documents
 
+- [AI handoff](FOR_AI.md)
+- [Agent-assisted provisioning](docs/agent-install.md)
+- [Keyboard-first and clipboard](docs/keyboard-first.md)
 - [Architecture](docs/architecture.md)
 - [Kernel and power experiments](docs/kernel-performance.md)
 - [Upstream map](docs/upstream.md)
