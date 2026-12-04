@@ -6,6 +6,10 @@ Scope: this public workstation repository. The owner is still planning. Do not i
 
 Read [FOR_AI.md](FOR_AI.md) and follow its reading order. It defines inspect/plan, repository development, and explicit target provisioning modes. A URL or request to check README is read-only unless the owner requests a scoped change. Future provisioning uses [docs/agent-install.md](docs/agent-install.md) after the executable assets and recovery plan are reviewed. Do not treat a design spec as an executable installer. Maintain keyboard and clipboard privacy per [docs/keyboard-first.md](docs/keyboard-first.md).
 
+## Maintained upstream modules
+
+Follow [agentic-os.md](docs/agentic-os.md) and [update-policy.md](docs/update-policy.md). Prefer reviewed upstream modules, record immutable revisions and dependencies before import, preserve attribution, and use one package owner per executable. Review mode may update scoped planning documentation when authorized; it never authorizes live upgrades, credential access, or enabling experimental modules. The update loop must not blindly track moving branches or overwrite local configurations.
+
 ## Rules
 
 1. Inspect current source, working tree and competing changes before editing. Preserve unrelated work. Use upstream docs, packages, repos, issues and relevant implementation before proposing bespoke code. Record source URL, checked date, applicable version, license and adoption decision; pin imported code to reviewed revisions and preserve attribution.
