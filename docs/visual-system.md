@@ -18,7 +18,7 @@ Copper = primary identity/action, gold = meaningful highlighted values, aqua = n
 
 ## Art
 
-Original motif: copper sun above dark water and a thin aqua horizon. Generate finite frames or use TerminalTextEffects (pinned compatible release) for a short welcome/theme reveal. Use Fastfetch cached system info for an optional panel. Keep animations TTY-only, skip CI/SSH/noninteractive contexts by default, limit fps/duration, allow keypress exit, restore cursor and terminal state on all exits, obey NO_COLOR and reduced motion. Do not consume stdin intended for applications. Never include private telemetry in public demos.
+Earlier draft motif: copper sun above dark water and a thin aqua horizon. The owner intends to revise the artwork; this motif is not final. See [ASCII animation design lab](ascii-animation.md) for distinct directions, asset separation, upstream candidates and promotion criteria. Generate finite frames or use TerminalTextEffects (pinned compatible release) for a short welcome/theme reveal. Use Fastfetch cached system info for an optional panel. Keep animations TTY-only, skip CI/SSH/noninteractive contexts by default, limit fps/duration, allow keypress exit, restore cursor and terminal state on all exits, obey NO_COLOR and reduced motion. Do not consume stdin intended for applications. Never include private telemetry in public demos.
 
 Reuse Omarchy's semantic palette/template approach (Ghostty, Fuzzel, Hyprland current syntax, optional Waybar, Herdr). Generate files deterministically, verify overrides, backup user configs, serialize switches and avoid auto-syncing remote machines by default. Reuse existing tools for application and agent views. No Quickshell/EWW mandatory dependency.
 
