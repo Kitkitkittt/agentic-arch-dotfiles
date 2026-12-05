@@ -36,7 +36,7 @@ Run `bash install/bootstrap.sh --plan` on the intended native Arch target. It pr
 - One power-policy owner (evaluate TLP vs native/default power profile solution); zram under memory pressure, native AMDGPU/Mesa acceleration; no indiscriminate kernel flags or unmeasured scheduler tweaks.
 - Hardware profile: Lenovo Yoga Slim 7 14APU8 / Ryzen 7 7840S / Radeon 780M OLED. Validate actual inventory, BIOS, sleep, audio, display, wireless, battery and acceleration before migration; no unconditional ACPI override or hibernation.
 - Local user-level agent autonomy with explicit approval for privileged/destructive changes; keep raw diagnostics local. Remote execution and model access integrate via optional adapters without embedding private infrastructure.
-- Tidal Copper Alloy is the canonical [portable palette](themes/tidal-copper/colors.toml); Sunlit/Solstice remain rollback/reference only. ASCII motion only at deliberate events, bounded runtime and no ambient animation on battery. Screen-off remains the actual idle policy.
+- Tidal Copper Alloy — Metallic Edition is the final canonical [portable palette](themes/tidal-copper/colors.toml); Sunlit/Solstice remain rollback/reference only. ASCII motion only at deliberate events, bounded runtime and no ambient animation on battery. Screen-off remains the actual idle policy.
 - Rolling main-first changes, small coherent commits and one realistic end-to-end acceptance run on the integrated machine. Never claim a test or deployment that did not happen.
 
 ## Design documents

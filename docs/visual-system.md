@@ -1,14 +1,24 @@
 # Tidal Copper / visual system
 
-2026-12-05, owner-selected canonical palette, not calibrated on physical OLED. Visual identity: deep slate-blue OLED background, warm ivory, reflective copper, independent gold and restrained Aqua Splash navigation accents. Inspired by Omarchy's palette-driven templates and Dionysus's animated ASCII system panel; no continuously rendered widget framework.
+2026-12-06, owner-approved final Metallic Edition, not calibrated on physical OLED. Visual identity: gunmetal and blued steel surfaces, polished copper, sunlit gold, anodized titanium, satin platinum and brushed nickel. Inspired by Omarchy's palette-driven templates and Dionysus's animated ASCII system panel; no continuously rendered widget framework.
 
-**Canonical source:** [themes/tidal-copper/colors.toml](../themes/tidal-copper/colors.toml), Tidal Copper Alloy. This public file contains only portable color values; other applications consume pinned, byte-identical snapshots or generated adapters. Retain Solstice and older local themes as rollback/reference only, not active defaults. Aqua Splash #85CED1 is an artistic digital approximation, not a calibrated Pantone match. Do not expose private source URLs, machine inventory or tokens here.
+**Canonical source:** [themes/tidal-copper/colors.toml](../themes/tidal-copper/colors.toml), Tidal Copper Alloy — Metallic Edition. This public file contains only portable color values; other applications consume pinned, byte-identical snapshots or generated adapters. Retain Solstice and older local themes as rollback/reference only, not active defaults. Anodized Titanium #85CED1 preserves the Aqua Splash-inspired shade; these flat digital colors evoke finishes rather than specifying calibrated metal or Pantone values. Do not expose private source URLs, machine inventory or tokens here.
 
-For Omarchy, copy the canonical TOML to `~/.config/omarchy/themes/tidal-copper-alloy/colors.toml` and select the theme in its native menu; use its supported templates rather than duplicating app-specific colors. Prefer opaque terminal surfaces and native terminal ANSI inheritance over overriding terminal colors on remote hosts. ANSI 3 is copper, 11 gold and 6 aqua. No forced system theme or reboot.
+For Omarchy, copy the canonical TOML to `~/.config/omarchy/themes/tidal-copper-alloy/colors.toml` and select the theme in its native menu; use its supported templates rather than duplicating app-specific colors. Prefer opaque terminal surfaces and native terminal ANSI inheritance over overriding terminal colors on remote hosts. ANSI 3 is copper, 11 gold and 6 titanium. No forced system theme or reboot.
 
 ## Semantic colors
 
-Copper = primary identity/action, gold = meaningful highlighted values, aqua = navigation/connectivity, green = success, red = errors, gray = muted. Do not depend on color alone for status. Separate ANSI yellow, orange and cyan. Ensure text remains readable on base and selection backgrounds; validate physically and in 16-color/256-color/truecolor terminals before promoting.
+| Material | HEX | Role |
+| --- | --- | --- |
+| Gunmetal | `#0F2028` | Main OLED background |
+| Blued Steel | `#1B333E` | Raised panel |
+| Polished Copper | `#FF9360` | Primary actions and identity |
+| Sunlit Gold | `#FFD166` | Warnings and meaningful highlights |
+| Anodized Titanium | `#85CED1` | Navigation and connectivity |
+| Satin Platinum | `#E3E5E2` | Main foreground |
+| Brushed Nickel | `#9CB4BA` | Muted metadata |
+
+Selection remains `#24404A`; bright platinum is `#F4F6F4`. Keep the existing status colors (green success, gold warning, red error) and ANSI roles. Metallic names are a design vocabulary, not a reason to change status meanings. Treat this palette as frozen: future UI work consumes it instead of inventing independent palettes. Historical variants are rollback-only. Changes require an explicit owner decision or a demonstrated accessibility defect.
 
 ## Three workstation states
 

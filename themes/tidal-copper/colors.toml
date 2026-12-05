@@ -1,6 +1,7 @@
-# Tidal Copper Alloy — canonical owner-selected palette, 2026-12-05
-# Hardware-inspired slate/copper; Aqua Splash is an approximate screen color.
-# ANSI 3 = copper identity, ANSI 11 = gold warning, ANSI 6 = aqua secondary.
+# Tidal Copper Alloy — Metallic Edition (final, owner-approved 2026-12-06)
+# Gunmetal, blued steel, polished copper, sunlit gold, anodized titanium, satin platinum.
+# Titanium #85CED1 preserves the Aqua Splash-inspired approximation; not a calibrated metal or Pantone match.
+# ANSI 3 = copper identity, ANSI 11 = gold warning, ANSI 6 = titanium secondary.
 mode = "dark"
 accent = "#FF9360"
 selection = "#24404A"
@@ -9,10 +10,10 @@ background = "#0F2028"
 dark_background = "#0A1920"
 darker_background = "#07151B"
 lighter_background = "#1B333E"
-foreground = "#ECE9DF"
+foreground = "#E3E5E2"
 dark_foreground = "#9CB4BA"
-light_foreground = "#ECE9DF"
-bright_foreground = "#FFF6E9"
+light_foreground = "#E3E5E2"
+bright_foreground = "#F4F6F4"
 cursor = "#FF9360"
 copper_shadow = "#B87333"
 red = "#FF8075"
@@ -37,4 +38,4 @@ color11 = "#FFD166"
 color12 = "#B7D7F4"
 color13 = "#E3C5EF"
 color14 = "#B8E6E6"
-color15 = "#FFF6E9"
+color15 = "#F4F6F4"

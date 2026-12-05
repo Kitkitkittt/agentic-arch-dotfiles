@@ -1,6 +1,6 @@
 /* Generated from canonical Alloy palette. */
 * { font-family: "JetBrains Mono", monospace; font-size: 11px; border: none; border-radius: 0; }
-window#waybar { background: #0A1920; color: #ECE9DF; }
+window#waybar { background: #0A1920; color: #E3E5E2; }
 #workspaces button { color: #9CB4BA; padding: 0 7px; }
 #workspaces button.active { color: #FF9360; }
 #clock, #pulseaudio, #network, #battery { padding: 0 8px; }

@@ -1,9 +1,9 @@
 # Generated from canonical Alloy palette.
 background = #0F2028
-foreground = #ECE9DF
+foreground = #E3E5E2
 cursor-color = #FF9360
 selection-background = #24404A
-selection-foreground = #ECE9DF
+selection-foreground = #E3E5E2
 background-opacity = 1
 font-family = JetBrains Mono
 font-size = 11
@@ -22,4 +22,4 @@ palette = 11=#FFD166
 palette = 12=#B7D7F4
 palette = 13=#E3C5EF
 palette = 14=#B8E6E6
-palette = 15=#FFF6E9
+palette = 15=#F4F6F4
