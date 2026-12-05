@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+set -euo pipefail
+hyprctl -j binds | jq -r '.[] | [(.modmask|tostring), .key, (.dispatcher // ""), (.arg // "")] | @tsv' | fuzzel --dmenu --only-match --prompt="Bindings (modifier mask) > " >/dev/null

@@ -1,0 +1,25 @@
+# Generated from canonical Alloy palette.
+background = #0F2028
+foreground = #ECE9DF
+cursor-color = #FF9360
+selection-background = #24404A
+selection-foreground = #ECE9DF
+background-opacity = 1
+font-family = JetBrains Mono
+font-size = 11
+palette = 0=#0F2028
+palette = 1=#FF8075
+palette = 2=#A8D5A2
+palette = 3=#FF9360
+palette = 4=#8CBCEB
+palette = 5=#C7A3D9
+palette = 6=#85CED1
+palette = 7=#D4DEDA
+palette = 8=#9CB4BA
+palette = 9=#FFA39A
+palette = 10=#C5E8BA
+palette = 11=#FFD166
+palette = 12=#B7D7F4
+palette = 13=#E3C5EF
+palette = 14=#B8E6E6
+palette = 15=#FFF6E9

@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""Render or verify deterministic theme files from canonical Alloy TOML."""
+import argparse
+from pathlib import Path
+import re
+import tomllib
+
+root = Path(__file__).resolve().parents[1]
+colors = tomllib.loads((root / 'themes/tidal-copper/colors.toml').read_text())
+p = argparse.ArgumentParser(description=__doc__)
+p.add_argument('--check', action='store_true')
+args = p.parse_args()
+failed = []
+for template in sorted((root / 'templates/theme').rglob('*.in')):
+    rel = template.relative_to(root / 'templates/theme')
+    dest = root / 'stow/core/.config' / str(rel)[:-3]
+    def replace(m):
+        value = colors[m[1]]
+        if not re.fullmatch(r'#[0-9A-Fa-f]{6}', value):
+            raise ValueError(m[1])
+        return value[1:] + 'ff' if m[2] else value
+    content = re.sub(r'@(\w+)(:rgba)?@', replace, template.read_text())
+    if args.check:
+        if not dest.exists() or dest.read_text() != content:
+            failed.append(str(rel))
+    else:
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(content)
+if failed:
+    raise SystemExit('Theme drift: ' + ', '.join(failed))
+print('Theme adapters verified.' if args.check else 'Theme adapters rendered.')

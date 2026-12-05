@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+: "${XDG_RUNTIME_DIR:?Run within the local graphical session}"
+dir="$XDG_RUNTIME_DIR/agentic-clipboard"
+[[ ! -L "$dir" ]] || exit 1
+mkdir -m 700 -p -- "$dir"
+[[ -d "$dir" && -O "$dir" && "$(stat -c %a -- "$dir")" == 700 ]] || exit 1
+export CLIPHIST_DB_PATH="$dir/db"
+export CLIPHIST_MAX_ITEMS=100 CLIPHIST_MAX_STORE_SIZE=2MiB
+export CLIPHIST_CONFIG_PATH=/dev/null
+[[ ! -L "$CLIPHIST_DB_PATH" ]] || exit 1
+units=(agentic-clipboard-text.service agentic-clipboard-image.service)
+select_item() { cliphist list | fuzzel --dmenu --only-match --with-nth=2 --prompt="Clipboard > "; }
+case "${1:-menu}" in
+    store)
+        [[ "${CLIPBOARD_STATE:-}" == data ]] || exit 0
+        exec cliphist store ;;
+    start)
+        : "${WAYLAND_DISPLAY:?No Wayland session}"
+        systemctl --user import-environment WAYLAND_DISPLAY
+        systemctl --user daemon-reload
+        systemctl --user start "${units[@]}"
+        notify-send "Clipboard" "History ON (local session only)" ;;
+    stop)
+        systemctl --user stop "${units[@]}"
+        notify-send "Clipboard" "History paused" ;;
+    clear)
+        systemctl --user stop "${units[@]}"
+        [[ ! -e "$CLIPHIST_DB_PATH" ]] || cliphist wipe
+        wl-copy --clear
+        notify-send "Clipboard" "History cleared and paused" ;;
+    pick)
+        [[ -f "$CLIPHIST_DB_PATH" ]] || { notify-send "Clipboard" "History empty/off. Super+Ctrl+V for controls."; exit 0; }
+        item=$(select_item) || exit 0
+        [[ -n "$item" ]] || exit 0
+        temp=$(mktemp "$dir/paste.XXXXXXXX")
+        trap 'rm -f -- "$temp"' EXIT
+        printf '%s\n' "$item" | cliphist decode > "$temp"
+        wl-copy < "$temp" ;;
+    delete)
+        [[ -f "$CLIPHIST_DB_PATH" ]] || exit 0
+        item=$(select_item) || exit 0
+        [[ -n "$item" ]] || exit 0
+        printf '%s\n' "$item" | cliphist delete ;;
+    menu)
+        status=OFF
+        if systemctl --user is-active --quiet "${units[0]}" && systemctl --user is-active --quiet "${units[1]}"; then status=ON
+        elif systemctl --user is-active --quiet "${units[0]}" || systemctl --user is-active --quiet "${units[1]}"; then status=PARTIAL; fi
+        choice=$(printf '%s\n' 'Start history' 'Pause history' 'Delete entry' 'Clear history and pause' | fuzzel --dmenu --only-match --prompt="History $status > ") || exit 0
+        case "$choice" in
+            'Start history') exec "$0" start ;;
+            'Pause history') exec "$0" stop ;;
+            'Delete entry') exec "$0" delete ;;
+            'Clear history and pause') exec "$0" clear ;;
+        esac ;;
+    *) printf 'Unknown clipboard command\n' >&2; exit 2 ;;
+esac

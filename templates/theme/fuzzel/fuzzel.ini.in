@@ -1,0 +1,15 @@
+# Generated from canonical Alloy palette.
+font=JetBrains Mono:size=11
+width=44
+lines=10
+[colors]
+background=@background:rgba@
+text=@foreground:rgba@
+match=@accent:rgba@
+selection=@selection:rgba@
+selection-text=@foreground:rgba@
+selection-match=@accent:rgba@
+border=@cyan:rgba@
+[border]
+width=2
+radius=0

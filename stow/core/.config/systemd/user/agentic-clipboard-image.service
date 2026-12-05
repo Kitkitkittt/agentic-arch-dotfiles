@@ -1,0 +1,8 @@
+[Unit]
+Description=Agentic clipboard image history (manual opt-in)
+PartOf=graphical-session.target
+[Service]
+Type=simple
+UMask=0077
+ExecStart=/usr/bin/wl-paste --type image --watch %h/.local/bin/agentic-clipboard store
+Restart=no

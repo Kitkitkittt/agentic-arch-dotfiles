@@ -1,0 +1,19 @@
+# Generated from canonical Alloy palette.
+animations {
+    enabled = false
+}
+background {
+    monitor =
+    color = rgba(@background:rgba@)
+}
+input-field {
+    monitor =
+    size = 280, 50
+    outer_color = rgba(@accent:rgba@)
+    inner_color = rgba(@dark_background:rgba@)
+    font_color = rgba(@foreground:rgba@)
+    fade_on_empty = false
+    placeholder_text = Password
+    halign = center
+    valign = center
+}

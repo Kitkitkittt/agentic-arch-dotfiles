@@ -2,14 +2,14 @@
 
 An upstream-first, keyboard-first Arch Linux workstation. Native Arch, reliable laptop hardware, terminal-centric productivity, harness-independent AI skills, optional ASCII identity, and measurable performance per watt.
 
-**Status: onboarding entry point and design baseline. Full desktop installer and physical hardware acceptance are not yet complete.** This repository is public; never commit personal device identifiers, network names, keys, tokens, credentials, private infrastructure inventory, or private logs.
+**Status: first bootstrap assets implemented; native Arch integration and physical hardware acceptance pending.** This repository is public; never commit personal device identifiers, network names, keys, tokens, credentials, private infrastructure inventory, or private logs.
 
 ## Quick start: minimal Arch → AI-provisioned workstation
 
 Install minimal native Arch using archinstall from the official ISO (you choose disk, encryption, user and recovery). Reboot into the installed system, as a normal sudo-capable user with network.
 
 ```bash
-sudo pacman -Syu --needed git opencode
+sudo pacman -Syu --needed git python opencode
 git clone https://github.com/Kitkitkittt/agentic-arch-dotfiles.git
 cd agentic-arch-dotfiles
 bash install/onboard.sh --check
@@ -21,6 +21,10 @@ Connect your provider with /connect, choose a model with /models, and paste the 
 **One-link handoff:** give the agent this repository URL and say "Read the README and set up this installed Arch workstation in PROVISION mode." It must follow [FOR_AI.md](FOR_AI.md), [AGENTS.md](AGENTS.md) and the [installation runbook](docs/agent-install.md), inspect the actual target, prepare missing installation assets and execute the approved stages, not just write another plan. If you only ask it to read the README, it remains in inspection mode.
 
 The onboarding check is read-only. It does not install a desktop, prove hardware acceptance or grant root access. Privileged work is grouped into specific approved batches; disk changes, firmware, boot policy, credential access and reboot remain separate approval boundaries. The agent keeps local checkpoints so a new session can resume after interruption. No default unattended root upgrades.
+
+## First bootstrap (after agent review)
+
+Run `bash install/bootstrap.sh --plan` on the intended native Arch target. It prints a local-only plan, unresolved packages, conflicts, full-upgrade package command and plan hash. Review Arch news, recovery and package command; execute the privileged batch manually only after approval. Re-run the plan after installation. Resolve conflicts explicitly, then `bash install/bootstrap.sh --apply REVIEWED_PLAN_SHA256` links only user configurations via Stow. Bootstrap itself invokes no sudo. Check `scripts/render-theme --check` and `scripts/doctor`; verify supported Hyprland session command, launch from a local TTY and perform real acceptance. See [recovery](install/recovery.md) and [milestone evidence](docs/bootstrap-evidence.md).
 
 ## Core decisions
 

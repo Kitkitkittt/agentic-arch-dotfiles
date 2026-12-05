@@ -1,0 +1,3 @@
+# Selected only when PCI sysfs exposes an AMD display controller.
+mesa
+vulkan-radeon

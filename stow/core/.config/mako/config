@@ -1,0 +1,7 @@
+# Generated from canonical Alloy palette.
+font=JetBrains Mono 11
+background-color=#0F2028
+text-color=#ECE9DF
+border-color=#FF9360
+border-size=2
+default-timeout=5000

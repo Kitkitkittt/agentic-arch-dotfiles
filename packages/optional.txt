@@ -1,0 +1,8 @@
+# Review separately; not included in core transaction.
+# tlp (one power-policy owner only)
+# zram-generator
+# quickshell
+# fastfetch
+# btop
+# opencode (if not already installed)
+# google-chrome (AUR: separate PKGBUILD review)

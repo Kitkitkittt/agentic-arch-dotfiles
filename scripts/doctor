@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Read-only diagnostics. Never print raw logs, clipboard contents or credentials.
+set -u
+root=$(cd -- "$(dirname -- "$0")/.." && pwd)
+fail=0
+for cmd in hyprctl ghostty fish fuzzel mako waybar hyprlock hypridle wl-copy wl-paste cliphist stow firefox yazi wpctl; do
+    if command -v "$cmd" >/dev/null; then printf 'PASS: %s present\n' "$cmd"
+    else printf 'FAIL: %s absent\n' "$cmd"; fail=1; fi
+done
+if python3 "$root/scripts/render-theme" --check; then :; else fail=1; fi
+while IFS= read -r -d '' src; do
+    rel="${src#"$root/stow/core/"}"
+    if [[ -L "$HOME/$rel" && "$(realpath -- "$HOME/$rel")" == "$(realpath -- "$src")" ]]; then
+        printf 'PASS: link %s\n' "$rel"
+    else printf 'FAIL: link %s\n' "$rel"; fail=1; fi
+done < <(find "$root/stow/core" -type f -print0)
+if [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]] && hyprctl -j monitors >/dev/null 2>&1; then
+    if errors=$(hyprctl configerrors 2>&1) && [[ -z "$errors" ]]; then
+        printf '%s\n' 'PASS: compositor reachable, no reported config errors'
+    else
+        printf '%s\n' 'FAIL: compositor config errors or query failure; inspect locally'; fail=1
+    fi
+else printf '%s\n' 'NOT RUN: live compositor check'; fi
+for unit in pipewire.service wireplumber.service; do
+    if systemctl --user is-active --quiet "$unit"; then printf 'PASS: %s active\n' "$unit"
+    else printf 'NOT VERIFIED: %s active\n' "$unit"; fi
+done
+printf '%s\n' 'NOT RUN: physical lock/unlock, suspend, audio, video decode, actual agent call, recovery and battery.'
+exit "$fail"

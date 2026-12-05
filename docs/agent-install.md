@@ -1,6 +1,6 @@
 # Agent-assisted installation and recovery runbook
 
-Status: onboarding entry point implemented; desktop installer and hardware acceptance still pending. This is the authoritative execution sequence for a user who explicitly requests provisioning on an installed Arch system. The agent must implement missing deterministic assets in the authorized local checkout, review them, then continue to execution rather than hand back a generic plan. Read [AGENTS](../AGENTS.md) for the authorization boundary.
+Status: onboarding and first bootstrap assets implemented; native Arch integration and hardware acceptance pending. This is the authoritative execution sequence for a user who explicitly requests provisioning on an installed Arch system. The agent must implement missing deterministic assets in the authorized local checkout, review them, then continue to execution rather than hand back a generic plan. Read [AGENTS](../AGENTS.md) for the authorization boundary.
 
 ## 0. Human handoff: minimal Arch to a working agent
 
@@ -8,7 +8,7 @@ Back up important data and recovery credentials. Boot the official Arch ISO, run
 
 On x86_64 native Arch, with working network and after reading current Arch news, run:
 
-    sudo pacman -Syu --needed git opencode
+    sudo pacman -Syu --needed git python opencode
     git clone https://github.com/Kitkitkittt/agentic-arch-dotfiles.git
     cd agentic-arch-dotfiles
     bash install/onboard.sh --check
@@ -66,18 +66,17 @@ Persist progress privately under the actual user's XDG_STATE_HOME (default ~/.lo
 
 01–04 run without requesting arbitrary root access. Prepare a single concise approval plan for each consequential batch; avoid chaining opaque sudo commands into agent-generated scripts. Recheck the plan hash, target and source revision before applying. Stop a failed stage, diagnose and retry only after understanding the cause; never hide failures with blanket "|| true". Resume by inspecting actual state and revalidating completed steps, not just trusting a checkpoint. Do not replay approved commands on a different target or materially changed plan. Use a local lock to prevent concurrent provisioners; do not delete an unexplained lock or reset a dirty checkout.
 
-## 4. Installer assets: implement missing pieces before executing them
+## 4. First bootstrap assets
 
-Existing runnable file: install/onboard.sh (read-only check/prompt, not an installer). At this revision, the following are required implementation targets, not existing commands:
+Existing: install/onboard.sh, install/bootstrap.sh and bootstrap.py, packages/core.txt and amd-graphics.txt, stow/core, scripts/render-theme, scripts/doctor, install/recovery.md. See [milestone evidence](bootstrap-evidence.md).
 
-- packages/ manifests: core, hardware-selected and optional groups, separate AUR review; record installed package ownership.
-- install/bootstrap.sh --plan: resolve current target, inventory, exact change set and conflicts; no mutations.
-- install/bootstrap.sh --apply: idempotent reviewed user configuration and explicitly approved system stages; refuse unknown target or absent/mismatched plan. Avoid unrestricted sudo from the agent, destructive package removal and hidden network calls.
-- scripts/doctor: local read-only acceptance and diagnostic checks.
-- install/recovery.md: exact rollback/recovery commands appropriate to current layout; verify independently bootable fallback and config backups.
-- stow/, hardware/, skills/, themes/: deterministic versioned inputs with ownership boundaries.
+1. Run bash install/bootstrap.sh --plan. Requires installed x86_64 Arch, normal user, standard XDG paths, clean checkout, and no unreviewed Stow options. Reads local Pacman metadata. Missing packages require resolution; no pacman -Sy alone. Keep plan private.
+2. Verify recovery, Arch news and printed sudo pacman -Syu --needed batch. Run only after specific approval. Bootstrap never executes Pacman writes or root commands. Checkpoint before upgrading a running harness.
+3. Re-plan after package changes. Explicitly back up selected conflicting files; never use Stow --adopt. Check scripts/render-theme --check. Run bash install/bootstrap.sh --apply REVIEWED_PLAN_SHA256. It rechecks plan, acquires local lock, dry-runs Stow, applies and verifies links, and writes a private receipt. Re-plan after every state change.
+4. Verify supported session command (start-hyprland on compatible versions), start from local TTY, inspect compositor logs, run scripts/doctor. Clipboard defaults off; Super+Ctrl+V controls local history. No automatic suspend timer, root power-policy mutation, firmware, kernel, boot or AUR action. Fcitx5 engine selection, portal/keyring/audio and physical checks require validation. Optional modules deferred.
+5. Resume from local receipt and observed state; full stage tracking remains agent responsibility. Use install/recovery.md.
 
-Prefer an existing maintained upstream tool over writing a custom installer if it can meet this contract without installing the full distribution. Keep existing architecture and public/private boundaries. Before applying a script inspect the complete content and run shell syntax checks plus relevant safe checks. Use staging, atomic replace and conflict detection for managed config; restore from recorded backups, not a blanket reset. No remote curl | bash. Do not run Omarchy's full setup or migrations on native Arch. Local provisioning is not permission to push repository changes. The owner can approve publication of sanitized deterministic assets separately.
+First implementation milestone, not a complete tested installer. Advanced keyboard workflows, native session/hardware validation, and upstream module adapters remain gaps. No remote curl | bash or full Omarchy migrations. Local provisioning is not permission to push public changes.
 
 ## 5. Real acceptance, not just "packages installed"
 
