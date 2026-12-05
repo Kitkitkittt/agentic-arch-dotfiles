@@ -50,6 +50,8 @@ Run `bash install/bootstrap.sh --plan` on the intended native Arch target. It pr
 - [Kernel and power experiments](docs/kernel-performance.md)
 - [Upstream map](docs/upstream.md)
 - [Visual system](docs/visual-system.md)
+- [Omarchy-inspired feature roadmap](docs/omarchy-feature-roadmap.md) — prioritized enhancements after native core acceptance
+- [ASCII animation design lab](docs/ascii-animation.md) — creative revision open; optional, not finalized
 - [Agent operating contract](AGENTS.md)
 
 Provision only with explicit authorization on the actual target. Validate new installer assets in a disposable environment where practical and retain a separate recovery path before replacing the daily driver. VM success does not establish physical hardware support.
