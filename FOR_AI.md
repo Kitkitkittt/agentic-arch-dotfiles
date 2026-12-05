@@ -13,7 +13,7 @@ If the owner gives you this repository URL and says "check the README", start he
 5. [Keyboard-first](docs/keyboard-first.md) — launcher, clipboard, navigation, capture, security.
 6. [Hardware profile](hardware/lenovo-14apu8/README.md) — conditional suspend/audio fixes.
 7. [Kernel performance](docs/kernel-performance.md) — baseline and isolated experiments.
-8. [Visual system](docs/visual-system.md) and [Solstice candidate](themes/tidal-copper/variants/solstice.toml) — palette, ASCII and motion limits.
+8. [Visual system](docs/visual-system.md) and [Tidal Copper Alloy canonical palette](themes/tidal-copper/colors.toml) — palette, ASCII and motion limits.
 9. [Agentic OS and Omarchy module adoption](docs/agentic-os.md) — dependency-aware reuse, shared skills, launchers, usage collectors and optional Quickshell.
 10. [Rolling update policy](docs/update-policy.md) — upstream review, versioned modules and owner-approved workstation upgrades.
 11. [Upstream map](docs/upstream.md) — adopt proven upstream tools; verify current compatibility and license before importing.

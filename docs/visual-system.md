@@ -1,10 +1,10 @@
 # Tidal Copper / visual system
 
-2026-12-05, proposed, not calibrated on physical OLED. Visual identity: neutral OLED charcoal, warm ivory, reflected copper, independent gold and restrained aqua navigation accents. Inspired by Omarchy's palette-driven templates and Dionysus's animated ASCII system panel; no continuously rendered widget framework.
+2026-12-05, owner-selected canonical palette, not calibrated on physical OLED. Visual identity: deep slate-blue OLED background, warm ivory, reflective copper, independent gold and restrained Aqua Splash navigation accents. Inspired by Omarchy's palette-driven templates and Dionysus's animated ASCII system panel; no continuously rendered widget framework.
 
-Retain Sunlit as the existing upstream theme/fallback. Solstice is a candidate, not a deployed replacement. The authoritative shared palette remains in its existing source until the owner promotes this variant. Import approved snapshots into this repository rather than maintaining two divergent canonical palettes. Do not expose private source URLs or tokens in this public repository.
+**Canonical source:** [themes/tidal-copper/colors.toml](../themes/tidal-copper/colors.toml), Tidal Copper Alloy. This public file contains only portable color values; other applications consume pinned, byte-identical snapshots or generated adapters. Retain Solstice and older local themes as rollback/reference only, not active defaults. Aqua Splash #85CED1 is an artistic digital approximation, not a calibrated Pantone match. Do not expose private source URLs, machine inventory or tokens here.
 
-Candidate: [themes/tidal-copper/variants/solstice.toml](../themes/tidal-copper/variants/solstice.toml). Aqua is an artistic adaptation, not a calibrated Pantone value.
+For Omarchy, copy the canonical TOML to `~/.config/omarchy/themes/tidal-copper-alloy/colors.toml` and select the theme in its native menu; use its supported templates rather than duplicating app-specific colors. Prefer opaque terminal surfaces and native terminal ANSI inheritance over overriding terminal colors on remote hosts. ANSI 3 is copper, 11 gold and 6 aqua. No forced system theme or reboot.
 
 ## Semantic colors
 
@@ -22,7 +22,7 @@ Original motif: copper sun above dark water and a thin aqua horizon. Generate fi
 
 Reuse Omarchy's semantic palette/template approach (Ghostty, Fuzzel, Hyprland current syntax, optional Waybar, Herdr). Generate files deterministically, verify overrides, backup user configs, serialize switches and avoid auto-syncing remote machines by default. Reuse existing tools for application and agent views. No Quickshell/EWW mandatory dependency.
 
-Promotion: inspect contrast, confirm physical Yoga OLED appearance in bright/dim environments, check syntax/status distinctions and screenshot/visual acceptance. Test terminal cursor restoration and exit; record actual overhead. Keep current Sunlit available and rollback to its exact palette revision. No physical theme or animation testing performed yet.
+Acceptance: inspect contrast, confirm physical OLED appearance in bright/dim environments, check syntax/status distinctions and screenshot/visual acceptance. Test terminal cursor restoration and exit; record actual overhead. Keep previous local themes available for rollback; canonical selection does not imply deployed acceptance. No physical theme or animation testing performed yet.
 
 Upstream references:
 - https://github.com/omacom/omarchy/blob/quattro/docs/theming.md
