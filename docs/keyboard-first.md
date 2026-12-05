@@ -19,6 +19,10 @@ Clipboard: one local history store, bounded retention and entry size, text/image
 
 Proposed keys: Super+V history, Super+Shift+V snippets, Super+Ctrl+V privacy pause, Super+E files, Super+F file search, Super+Shift+F content search, Super+Tab windows, Super+P region capture, Super+Shift+P OCR, Super+/ searchable keybinds. Existing architecture bindings remain. Check conflicts, preserve app-native copy/paste and Vietnamese IME. Do not globally intercept Ctrl+C/V.
 
+## Follow-up roadmap
+
+See [Omarchy-inspired feature roadmap](omarchy-feature-roadmap.md) for proposed unified clipboard modifiers, annotation/OCR and system controls. Current implemented Super+V history and Super+Ctrl+V controls remain unchanged. Evaluate app-aware shortcuts and preserve native terminal interrupt/paste before any coherent migration.
+
 Acceptance: launch/switch apps, navigate workspaces, attach remote session, locate files/content, retrieve text/images, multiline safe paste, delete/clear/pause history, capture/OCR, lock/logout and restart. Measure launcher latency, idle memory/wakeups and battery before promoting a larger launcher.
 
 Upstream:
