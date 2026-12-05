@@ -2,14 +2,14 @@
 
 If the owner gives you this repository URL and says "check the README", start here after reading README.md. This is a portable, upstream-first, keyboard-first AI-native Arch workstation, initially targeting the Lenovo Yoga Slim 7 14APU8 (Ryzen 7 7840S/Radeon 780M/OLED).
 
-**Current state: planning, not an installable release.** Read the current repository and verify status; don't assume all proposed files exist. This is a public repository. Never publish private machine inventory, credentials, device IDs, raw coredumps, clipboard contents or private network details.
+**Current state: runnable read-only onboarding helper plus design/runbook; full installer and physical acceptance are not yet complete.** Read the current repository and verify status; don't assume all proposed files exist. This is a public repository. Never publish private machine inventory, credentials, device IDs, raw coredumps, clipboard contents or private network details.
 
 ## Required reading, in order
 
 1. [README](README.md) — scope and decisions.
 2. [AGENTS](AGENTS.md) — operating rules and authorization boundaries.
 3. [Architecture](docs/architecture.md) — layers, directory ownership, migration and acceptance.
-4. [Agent install](docs/agent-install.md) — bootstrap and reproducible provisioning contract.
+4. [Agent install](docs/agent-install.md) — authoritative execution stages, default profile, approvals, checkpoint/resume and acceptance.
 5. [Keyboard-first](docs/keyboard-first.md) — launcher, clipboard, navigation, capture, security.
 6. [Hardware profile](hardware/lenovo-14apu8/README.md) — conditional suspend/audio fixes.
 7. [Kernel performance](docs/kernel-performance.md) — baseline and isolated experiments.
@@ -24,7 +24,15 @@ Read actual linked upstream source and documentation relevant to the task. Do no
 
 - **Inspect / plan**: read repo and links, report gaps, challenge assumptions, propose and document scoped changes when asked. A URL plus "check README" does not authorize live installation or external writes.
 - **Develop repository**: if asked to implement, inspect current files/branches/uncommitted work and build reviewed deterministic assets in scope. Preserve unrelated work, prefer main-first coherent changes, validate what can be validated, report exact changes and blockers.
-- **Provision workstation**: only when owner explicitly requests installation on the actual target. The intended flow is manual minimal Arch via archinstall, Git + OpenCode, clone repo, then agent-assisted setup. Confirm target, inventory and recovery; if installer assets missing, identify gap and build/review them before running anything. Never install from a planning-only document. Execute approved reversible steps, ask for specific privileged changes, never repartition, change firmware, remove recovery or deploy elsewhere by implication.
+- **Provision workstation (PROVISION)**: explicit request to set up the installed target, including "Read the README and set up this installed Arch workstation." Do not stop at a generic plan. Run bash install/onboard.sh --check (read-only), verify the real target and recovery, apply the core defaults, prepare missing deterministic assets in the authorized local checkout, review/validate them, and execute the approved stages through acceptance. Group specific privileged actions, never repartition, change firmware, remove recovery, publish private details or deploy elsewhere by implication. A link alone or "read README" remains inspect-only.
+
+## Execution-first onboarding
+
+Canonical URL: https://github.com/Kitkitkittt/agentic-arch-dotfiles. If not already in its checkout, clone it into a new explicit workspace when authorized; do not overwrite an existing checkout. Inspect status, commit, relevant upstream sources and actual runtime. If the agent runs remotely or lacks local execution access, do not mistake that host for the Yoga; give the exact local handoff and blocker.
+
+The runbook defines ten ordered stages: target, recovery, resolve, prepare, packages, user setup, desktop/services, daily workflow, restart, acceptance. Use one private local checkpoint under XDG_STATE_HOME/agentic-arch-dotfiles/onboarding (default ~/.local/state), exact plan/approval and observed evidence. Resume after a reboot, context loss or new harness by checking actual state. No need to ask for routine low-risk preferences already covered by the core defaults. Make safe progress despite a blocked optional integration. Batch specific privileged operations for approval, keep human-only authentication and recovery boundaries, and never fake or auto-approve permissions.
+
+Only install working core by default; Quickshell and other enhancements are opt-in. Use existing upstream interfaces, prefer compatible Omarchy modules, never import an entire distribution or duplicate the agent/session stack. If an asset does not exist, create the smallest reviewed implementation that satisfies the runbook rather than inventing its execution output. Do not push local provisioning changes to public Git unless specifically authorized.
 
 ## Core requirements
 

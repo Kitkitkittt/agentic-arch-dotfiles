@@ -2,6 +2,8 @@
 
 Status: design, 2026-12-05. Keep the stack evolving without blindly applying upstream changes. Native Arch remains rolling; planning updates in Git are separate from physical deployment. No executable updater/timer implemented yet.
 
+Canonical repository: https://github.com/Kitkitkittt/agentic-arch-dotfiles. Existing clones may still use the old URL; inspect the remote and update only the intended repository after confirming the rename. Do not reset local work. Onboarding and maintenance share the same permission and local checkpoint principles; never run a package upgrade in the middle of an active agent provisioning session.
+
 ## Two maintenance loops
 
 1. **Upstream review (weekly, off laptop where possible).** Read current main, FOR_AI.md, existing manifests/locks/evidence and prior review notes. Check Omarchy stable releases, relevant development changes and module diffs, Arch news/security and package changes, Hyprland/Quickshell configuration compatibility, OpenCode and selected harnesses, Lenovo/AMD suspend and GPU fixes, TLP and scheduler regressions. Ignore unrelated apps and cosmetic churn. Record actionable changes with exact source URL, release date/tag or commit, affected component, compatibility, risk, proposed change and acceptance/rollback. Update planning notes only when materially useful; don't promote an untested dependency or fabricate release/benchmark evidence. Suggested maintenance log: docs/upstream-review.md. Commit scoped public docs to main only when authorized and after checking current blob SHA; do not expose private data or overwrite active work.

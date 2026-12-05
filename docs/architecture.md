@@ -34,6 +34,8 @@ Proposed thin command registry (not implemented): pilot-os doctor, power status,
 
 Keyboard baseline: Super+Enter terminal; Super+Space launcher; Super+A agent scratchpad; Super+S session selector; Super+H/J/K/L focus; Shift variants move; Super+1–9 workspaces; Super+B browser; Super+V clipboard; Super+, quick settings; Super+/ cheatsheet; Super+Esc lock. Verify conflicts with installed compositor and application defaults; handle clipboard secrets.
 
+The [onboarding runbook](agent-install.md) governs the executable installation sequence, core defaults, grouped approval and local resume state. The read-only helper is available at install/onboard.sh; the full installer remains an implementation target.
+
 ## Implementation gates
 
 1. **Core**: inventory, backups and recoverable install plan; VM smoke (not hardware evidence), separate physical installation; verify boot fallback, encrypted volume recovery, Wi-Fi, audio, microphone, camera, internal/external monitors, lock/suspend, wake and offline use. No wipe until accepted.

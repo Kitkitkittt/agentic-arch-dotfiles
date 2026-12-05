@@ -1,14 +1,26 @@
-# Arch AI Dotfiles
+# Agentic Arch Dotfiles
 
 An upstream-first, keyboard-first Arch Linux workstation. Native Arch, reliable laptop hardware, terminal-centric productivity, harness-independent AI skills, optional ASCII identity, and measurable performance per watt.
 
-**Status: planning / design baseline. No installable release or hardware acceptance yet.** This repository is public; never commit personal device identifiers, network names, keys, tokens, credentials, private infrastructure inventory, or private logs.
+**Status: onboarding entry point and design baseline. Full desktop installer and physical hardware acceptance are not yet complete.** This repository is public; never commit personal device identifiers, network names, keys, tokens, credentials, private infrastructure inventory, or private logs.
 
-## For AI agents
+## Quick start: minimal Arch → AI-provisioned workstation
 
-If you have been given this repository URL and asked to check the README, read [FOR_AI.md](FOR_AI.md) next. It is the complete handoff and reading order for any CLI agent, including OpenCode. Follow [AGENTS.md](AGENTS.md) and the linked design documents. A request to read this repository is not permission to install or deploy anything.
+Install minimal native Arch using archinstall from the official ISO (you choose disk, encryption, user and recovery). Reboot into the installed system, as a normal sudo-capable user with network.
 
-For the eventual minimal-Arch-to-agent-assisted-workstation flow, see [Agent-assisted provisioning](docs/agent-install.md). The executable installer has not been built yet.
+```bash
+sudo pacman -Syu --needed git opencode
+git clone https://github.com/Kitkitkittt/agentic-arch-dotfiles.git
+cd agentic-arch-dotfiles
+bash install/onboard.sh --check
+opencode
+```
+
+Connect your provider with /connect, choose a model with /models, and paste the prompt from the onboarding check (or run bash install/onboard.sh --prompt separately). An already installed alternative CLI agent is fine.
+
+**One-link handoff:** give the agent this repository URL and say "Read the README and set up this installed Arch workstation in PROVISION mode." It must follow [FOR_AI.md](FOR_AI.md), [AGENTS.md](AGENTS.md) and the [installation runbook](docs/agent-install.md), inspect the actual target, prepare missing installation assets and execute the approved stages, not just write another plan. If you only ask it to read the README, it remains in inspection mode.
+
+The onboarding check is read-only. It does not install a desktop, prove hardware acceptance or grant root access. Privileged work is grouped into specific approved batches; disk changes, firmware, boot policy, credential access and reboot remain separate approval boundaries. The agent keeps local checkpoints so a new session can resume after interruption. No default unattended root upgrades.
 
 ## Core decisions
 
@@ -36,4 +48,4 @@ For the eventual minimal-Arch-to-agent-assisted-workstation flow, see [Agent-ass
 - [Visual system](docs/visual-system.md)
 - [Agent operating contract](AGENTS.md)
 
-The initial phase is planning, not execution. Validate in a disposable VM, then on a spare installation before replacing the daily driver. VM success does not establish physical hardware support.
+Provision only with explicit authorization on the actual target. Validate new installer assets in a disposable environment where practical and retain a separate recovery path before replacing the daily driver. VM success does not establish physical hardware support.
