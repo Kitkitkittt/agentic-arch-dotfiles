@@ -17,6 +17,8 @@ If the owner gives you this repository URL and says "check the README", start he
 9. [Agentic OS and Omarchy module adoption](docs/agentic-os.md) — dependency-aware reuse, shared skills, launchers, usage collectors and optional Quickshell.
 10. [Rolling update policy](docs/update-policy.md) — upstream review, versioned modules and owner-approved workstation upgrades.
 11. [Upstream map](docs/upstream.md) — adopt proven upstream tools; verify current compatibility and license before importing.
+12. [Omarchy-inspired feature roadmap](docs/omarchy-feature-roadmap.md) — capture, clipboard, app registration and system controls; native acceptance first.
+13. [ASCII animation design lab](docs/ascii-animation.md) — owner creative revision pending; no final art or default motion.
 
 Read actual linked upstream source and documentation relevant to the task. Do not blindly execute commands or adopt whole distributions. Use current supported APIs; distinguish verified facts, assumptions and experimental proposals.
 
@@ -39,6 +41,8 @@ Use install/bootstrap.sh --plan, separately approve printed Pacman batch, re-pla
 ## Core requirements
 
 Native Arch; stock linux and LTS fallback; reliable boot, suspend, audio and GPU; one power policy owner; Hyprland, Fuzzel, Ghostty, Fish and existing Herdr tools; one clipboard history backend; keyboard-first browsing/file/PDF workflows; Git/Stow and declarative package lists; harness-independent skills; reviewed and pinned Omarchy modules where practical without adopting the entire distro; one installation owner per agent; optional Quickshell profile; Tidal Copper with optional finite ASCII motion; experiments disabled until measured. Heavy remote workloads integrate through optional existing adapters, not a new orchestrator.
+
+Do not treat the roadmap as an installation manifest. Preserve current bindings and Alloy until reviewed. ASCII animation is an independent optional module with open creative direction; never bake the prior sunrise concept into core onboarding.
 
 ## Keep the stack current
 
