@@ -1,6 +1,6 @@
 # Agentic Arch Dotfiles
 
-An upstream-first, keyboard-first Arch Linux workstation. Native Arch, reliable laptop hardware, terminal-centric productivity, harness-independent AI skills, optional ASCII identity, and measurable performance per watt.
+An upstream-first, keyboard-first Arch Linux workstation. Native Arch, reliable laptop hardware, terminal-centric productivity, harness-independent AI skills, a retro-dithered visual identity, and measurable performance per watt.
 
 **Status: first bootstrap assets implemented; native Arch integration and physical hardware acceptance pending.** This repository is public; never commit personal device identifiers, network names, keys, tokens, credentials, private infrastructure inventory, or private logs.
 
@@ -36,7 +36,7 @@ Run `bash install/bootstrap.sh --plan` on the intended native Arch target. It pr
 - One power-policy owner (evaluate TLP vs native/default power profile solution); zram under memory pressure, native AMDGPU/Mesa acceleration; no indiscriminate kernel flags or unmeasured scheduler tweaks.
 - Hardware profile: Lenovo Yoga Slim 7 14APU8 / Ryzen 7 7840S / Radeon 780M OLED. Validate actual inventory, BIOS, sleep, audio, display, wireless, battery and acceleration before migration; no unconditional ACPI override or hibernation.
 - Local user-level agent autonomy with explicit approval for privileged/destructive changes; keep raw diagnostics local. Remote execution and model access integrate via optional adapters without embedding private infrastructure.
-- Tidal Copper Alloy — Metallic Edition is the final canonical [portable palette](themes/tidal-copper/colors.toml); Sunlit/Solstice remain rollback/reference only. ASCII motion only at deliberate events, bounded runtime and no ambient animation on battery. Screen-off remains the actual idle policy.
+- Tidal Copper Alloy — Metallic Edition is the final canonical [portable palette](themes/tidal-copper/colors.toml); Sunlit/Solstice remain rollback/reference only. [Retro bitmap dithering](docs/retro-visuals.md) is the core artwork language (Bayer-first, Atkinson and Floyd–Steinberg as complementary treatments); static pre-rendered art is intended by default after validation. ASCII is secondary; motion is opt-in, bounded and off on battery by default. Screen-off remains the actual idle policy.
 - Rolling main-first changes, small coherent commits and one realistic end-to-end acceptance run on the integrated machine. Never claim a test or deployment that did not happen.
 
 ## Design documents
@@ -51,7 +51,8 @@ Run `bash install/bootstrap.sh --plan` on the intended native Arch target. It pr
 - [Upstream map](docs/upstream.md)
 - [Visual system](docs/visual-system.md)
 - [Omarchy-inspired feature roadmap](docs/omarchy-feature-roadmap.md) — prioritized enhancements after native core acceptance
-- [ASCII animation design lab](docs/ascii-animation.md) — creative revision open; optional, not finalized
+- [Retro visual system / dithering](docs/retro-visuals.md) — owner-approved core visual direction; static art and optional motion
+- [ASCII animation research archive](docs/ascii-animation.md) — secondary character-art reference
 - [Agent operating contract](AGENTS.md)
 
 Provision only with explicit authorization on the actual target. Validate new installer assets in a disposable environment where practical and retain a separate recovery path before replacing the daily driver. VM success does not establish physical hardware support.

@@ -1,6 +1,6 @@
 # ASCII / character-art animation design lab
 
-2026-12-05. **Creative direction OPEN — owner revision required.** Optional visual module, not required by bootstrap. Earlier copper-sun/water artwork is a draft only; no final logo, scene, motion style or engine is selected. Do not bake it into onboarding.
+**Superseded as primary direction on 2026-12-06.** See [retro-visuals.md](retro-visuals.md) for the owner-approved core retro bitmap dithering language. The following 2026-12-05 ASCII exploration is retained as historical/secondary research only. Do not implement it as the default art module or use it to override the new spec. Earlier copper-sun/water artwork remains a draft; exact art is not selected.
 
 Canonical [Tidal Copper Alloy](../themes/tidal-copper/colors.toml) stays unchanged. Art may explore alternative palettes in isolated previews; never silently change the system palette.
 
@@ -28,7 +28,7 @@ Explore distinct compositions and motion rhythms before final selection; avoid d
 
 Recheck exact versions, formats, export/playback capabilities, dependencies and licenses. Use original or explicitly reusable art. Prefer compatible upstream authoring/playback to a new engine.
 
-## Proposed asset separation (not implemented)
+## Historical proposed ASCII asset separation (not implemented; use art/retro-visuals for new work)
 
 Keep editable sources and previews outside mandatory stow/core. After owner approval, an opt-in art/ascii/ module can contain source/, scenes/, exports/ and a manifest for dimensions, glyphs, palette references, frame timing, provenance/license and static fallback. Separate player from theme renderer; preserve existing app adapters. Never commit private telemetry or endpoints. Prefer deterministic exports.
 

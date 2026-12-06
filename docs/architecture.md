@@ -15,7 +15,7 @@ Status: design, 2026-12-05. Initial target: Yoga Slim 7 14APU8 (Zen 4 / Radeon 7
 | Hardware | Mesa/vulkan-radeon, firmware, microcode, TLP candidate, zram-generator | One power policy owner; supported sysfs only, measured settings |
 | AI | Shared ~/.agents/AGENTS.md and skills with harness-specific adapters, mise when compatible | User-level CLI, no standing unrestricted root; secrets outside Git |
 | Connectivity | Optional Tailscale, SSH, existing remote sessions and gateways | Public repo ships no private endpoints or identities |
-| Visual | Tidal Copper palette, optional finite ASCII animations | Theme independent from runtime; no background renderer |
+| Visual | Frozen Tidal Copper Alloy Metallic Edition; [retro bitmap dithering](retro-visuals.md) core artwork; static default after validation, optional finite motion | Theme independent from runtime; no background renderer; clean fallback |
 
 For AI-native controls, inspect and reuse compatible upstream Omarchy modules before writing adapters; see [agentic-os.md](agentic-os.md). Maintain the workstation through [update-policy.md](update-policy.md), not blind automatic package or configuration updates.
 
@@ -41,7 +41,7 @@ The [onboarding runbook](agent-install.md) governs the executable installation s
 1. **Core**: inventory, backups and recoverable install plan; VM smoke (not hardware evidence), separate physical installation; verify boot fallback, encrypted volume recovery, Wi-Fi, audio, microphone, camera, internal/external monitors, lock/suspend, wake and offline use. No wipe until accepted.
 2. **Laptop acceptance**: 10 native suspend/resume cycles and overnight energy test; inspect AMD sleep stats and logs. Only if native fails, evaluate reviewed model-specific SSDT override as a separate reversible experiment. Do not assume hibernation works. Test browser video decode and conferencing/screen sharing.
 3. **Daily workflow**: terminal, browsers, study applications, session reconnection, keybindings and agent scratchpad. Keep heavy builds remote; no local model/server stack by default.
-4. **Optional**: theme templates, ASCII welcome/ambient, agent crash triage and remote integrations; no animation on battery unless manually requested.
+4. **Optional**: pre-rendered retro art and optional welcome/ambient motion, agent crash triage and remote integrations; no animation on battery unless manually requested.
 5. **Kernel laboratory**: stock/LTS boot entries remain intact; compare one candidate at a time using the physical acceptance rubric in kernel-performance.md.
 
 Recovery: retain independent bootable stock and LTS images, version user configs in Git, store pre-update package inventory, verify ESP capacity and boot entries, and document a recovery ISO flow. Btrfs root snapshots alone do not restore the ESP, excluded home files, or configuration history. Avoid promising automatic rollback until demonstrated.

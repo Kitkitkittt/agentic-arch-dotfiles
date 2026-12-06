@@ -42,10 +42,10 @@ Reviewed 2026-12-05. Links are research inputs, not blanket dependencies or auth
 
 See [agentic-os.md](agentic-os.md) for concrete Omarchy module candidates and dependencies, and [update-policy.md](update-policy.md) for ongoing upstream review. Quickshell is an optional integration candidate; avoid adding duplicate panels or backends. Distinguish released manual from development-branch implementation.
 
-See [Omarchy-inspired feature roadmap](omarchy-feature-roadmap.md) for daily-use module candidates and [ASCII animation design lab](ascii-animation.md) for open character-art research, including ascii.rest and ascii-motion. These are planning references, not installed dependencies.
+See [Omarchy-inspired feature roadmap](omarchy-feature-roadmap.md) for daily-use module candidates and [retro visual system](retro-visuals.md) for the approved dithering direction. Harto's algorithm comparison, Ditherer and FFmpeg paletteuse are primary art references; [ASCII archive](ascii-animation.md) is secondary research only. These are planning references, not installed dependencies.
 
 ## Priorities
 
-P0: install/recovery, physical hardware validation, native Wayland and power. P1: command registry, shared skills, upstream session integration and palette templates. P2: optional ASCII, capture, and one-at-a-time kernel/scheduler experiments. P3: custom kernel builds or new framework only after measured need.
+P0: install/recovery, physical hardware validation, native Wayland and power. P1: command registry, shared skills, upstream session integration and palette templates. P2: pre-rendered retro bitmap art, optional motion, capture, and one-at-a-time kernel/scheduler experiments. P3: custom kernel builds or new framework only after measured need.
 
 No public source has been executed or imported in this planning change. Verify source URLs and pin exact revisions during implementation; links to moving branches are reference only.

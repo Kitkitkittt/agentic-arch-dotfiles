@@ -9,7 +9,7 @@ Reference: [NetworkChuck's Omarchy feature walkthrough](https://youtu.be/2IDjteR
 | P0 | Native Arch VM acceptance, repeatable apply/rollback, Yoga physical suspend/recovery |
 | P1 | Unified keyboard/clipboard, capture/annotation/OCR, app registration, system controls |
 | P2 | Shared agent skills, remote session reconnection, file transfer, command discovery |
-| P3 | Aether, optional Quickshell and owner-revised ASCII art |
+| P3 | Aether, optional Quickshell and pre-rendered retro-dithered art (core visual direction; motion optional) |
 | P4 | Dictation, recording, media and multimodal capture |
 
 ## Daily workflow
@@ -32,8 +32,11 @@ Reference: [NetworkChuck's Omarchy feature walkthrough](https://youtu.be/2IDjteR
 | [Dua](https://github.com/Byron/dua-cli) | Disk analysis; no automatic deletion |
 | [Voxtype](https://voxtype.io/) | Push-to-talk; evaluate offline model, Vietnamese support, existing capture integration |
 | [Aether](https://github.com/omacom/aether) | Palette exploration/export only; canonical Alloy changes require owner selection |
-| [Chafa](https://github.com/hpjansson/chafa) and [TerminalTextEffects](https://github.com/ChrisBuilds/terminaltexteffects) | Optional character art; see ascii-animation.md |
+| [Harto dithering comparison](https://www.harto.tools/blog/best-dithering-algorithms-compared), [Ditherer](https://github.com/gyng/ditherer) and [FFmpeg](https://ffmpeg.org/ffmpeg-filters.html#paletteuse) | Core artwork language; offline export, see retro-visuals.md; authoring tools optional |
+| [Chafa](https://github.com/hpjansson/chafa) and [TerminalTextEffects](https://github.com/ChrisBuilds/terminaltexteffects) | Secondary character art only; see ascii-animation.md |
 | [Quickshell](https://quickshell.org/) | Optional integrated presentation profile, not a second OS backend |
+
+The owner-approved visual direction is now retro bitmap dithering, not ASCII. See [retro-visuals.md](retro-visuals.md). Static art should become default once validated; no new core service or delay to P0 acceptance.
 
 ## Integration and acceptance
 

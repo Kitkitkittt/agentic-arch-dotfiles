@@ -13,12 +13,12 @@ If the owner gives you this repository URL and says "check the README", start he
 5. [Keyboard-first](docs/keyboard-first.md) — launcher, clipboard, navigation, capture, security.
 6. [Hardware profile](hardware/lenovo-14apu8/README.md) — conditional suspend/audio fixes.
 7. [Kernel performance](docs/kernel-performance.md) — baseline and isolated experiments.
-8. [Visual system](docs/visual-system.md) and [Tidal Copper Alloy — Metallic Edition (final palette)](themes/tidal-copper/colors.toml) — palette, ASCII and motion limits.
+8. [Visual system](docs/visual-system.md) and [Tidal Copper Alloy — Metallic Edition (final palette)](themes/tidal-copper/colors.toml) — frozen palette, retro bitmap art and motion limits.
 9. [Agentic OS and Omarchy module adoption](docs/agentic-os.md) — dependency-aware reuse, shared skills, launchers, usage collectors and optional Quickshell.
 10. [Rolling update policy](docs/update-policy.md) — upstream review, versioned modules and owner-approved workstation upgrades.
 11. [Upstream map](docs/upstream.md) — adopt proven upstream tools; verify current compatibility and license before importing.
 12. [Omarchy-inspired feature roadmap](docs/omarchy-feature-roadmap.md) — capture, clipboard, app registration and system controls; native acceptance first.
-13. [ASCII animation design lab](docs/ascii-animation.md) — owner creative revision pending; no final art or default motion.
+13. [Retro visual system / dithering](docs/retro-visuals.md) — required visual design direction: Bayer-first bitmap art, Atkinson/Floyd–Steinberg comparisons, static default after validation; optional motion. [ASCII archive](docs/ascii-animation.md) is secondary only.
 
 Read actual linked upstream source and documentation relevant to the task. Do not blindly execute commands or adopt whole distributions. Use current supported APIs; distinguish verified facts, assumptions and experimental proposals.
 
@@ -40,9 +40,9 @@ Use install/bootstrap.sh --plan, separately approve printed Pacman batch, re-pla
 
 ## Core requirements
 
-Native Arch; stock linux and LTS fallback; reliable boot, suspend, audio and GPU; one power policy owner; Hyprland, Fuzzel, Ghostty, Fish and existing Herdr tools; one clipboard history backend; keyboard-first browsing/file/PDF workflows; Git/Stow and declarative package lists; harness-independent skills; reviewed and pinned Omarchy modules where practical without adopting the entire distro; one installation owner per agent; optional Quickshell profile; Tidal Copper with optional finite ASCII motion; experiments disabled until measured. Heavy remote workloads integrate through optional existing adapters, not a new orchestrator.
+Native Arch; stock linux and LTS fallback; reliable boot, suspend, audio and GPU; one power policy owner; Hyprland, Fuzzel, Ghostty, Fish and existing Herdr tools; one clipboard history backend; keyboard-first browsing/file/PDF workflows; Git/Stow and declarative package lists; harness-independent skills; reviewed and pinned Omarchy modules where practical without adopting the entire distro; one installation owner per agent; optional Quickshell profile; Tidal Copper Alloy Metallic Edition with retro-dithered static artwork as the intended core visual profile; motion optional, ASCII secondary; experiments disabled until measured. Heavy remote workloads integrate through optional existing adapters, not a new orchestrator.
 
-Do not treat the roadmap as an installation manifest. Preserve current bindings and the final Alloy Metallic Edition. Do not introduce palette drift. ASCII animation is an independent optional module with open creative direction; never bake the prior sunrise concept into core onboarding.
+Do not treat the roadmap as an installation manifest. Preserve current bindings and the final Alloy Metallic Edition. Do not introduce palette drift. Retro dithering is the approved artwork language; follow docs/retro-visuals.md. Exact artwork and rendering remain unapproved/unimplemented. Do not default to ASCII or the prior sunrise concept; do not add a live shader or mandatory renderer. Keep plain Alloy available until static art passes acceptance.
 
 ## Keep the stack current
 
